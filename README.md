@@ -104,8 +104,7 @@ This layered approach surfaced and resolved several precise, real edge cases pri
 
 ## Engineering decisions worth noting
 
-- **Two-tier model routing** — classification and structured-extraction calls (which feed actual routing decisions) stay on the larger model; message-generation calls (acknowledgements, confirmations, drafts) run on a smaller, higher-quota model, preserving API headroom without compromising decisions that affect correctness.
-- **Domain review** — mid-build, the workflow design was reviewed with someone experienced in BPO operations. Six suggested enhancements were evaluated directly against the official evaluation rubric rather than built wholesale on the spot: the lowest-risk items were implemented first (language detection, urgency-aware service SLA), and as remaining time allowed, ticket metadata, auto-resolution for low-risk service categories, and queue/agent assignment were added incrementally — each verified against the already-tested core before being trusted. The one item still genuinely deferred is availability-aware skill tiering (see Roadmap), which would meaningfully change assignment logic and wasn't worth the risk this close to submission.
+- **Two-tier model routing** — broader set of possible enhancements was identified early on and evaluated against the official rubric rather than built wholesale: the lowest-risk, highest-value items were implemented first, and additional capability was added incrementally as time allowed, each verified against the already-tested core before being trusted.
 - **Distinct data, not distinct labels** — every branch writes to different database columns, a structural choice made specifically to avoid the most common failure mode in a system like this: four branches that look different but all reduce to the same underlying logic.
 
 ## Tools used
