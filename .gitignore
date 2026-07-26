@@ -1,0 +1,15 @@
+# Environment / secrets — never commit real API keys
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+*.egg-info/
+
+# Local runtime data — not part of the source, regenerated on first run
+logs/*.db
+
+# OS/editor noise
+.DS_Store
+.vscode/
